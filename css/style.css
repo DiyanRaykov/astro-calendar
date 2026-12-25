@@ -1,0 +1,152 @@
+/* VOICE everyday planner, calm and exact, like a well-printed ephemeris diary
+   IDEA the printed astrological wall planner: ruled month grid, glyph lines with hanging times, legend strip at the foot
+   PICTURE the month grid itself, every cell dense with glyphs; the day's sky wheel beside the day's events
+   COLOUR white paper with black ink rules; night: deep ink-blue page with paper-white lines; one violet accent for the Moon, red for retrograde
+   TYPE Fira Sans Extra Condensed for numerals and headings (like the planner's condensed figures) + Fira Sans; Noto Sans Symbols for glyphs
+   LAYOUT top bar with month name and controls; full-width grid; below it day panel (events | wheel); legend strip last. Phone: compact grid, then day panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#16171b,#e9e6dc);--mute:light-dark(#6c6f78,#9599a8);--rule:light-dark(#1f2026,#c9c5b8);--hair:light-dark(#d9d9de,#2a3045);--panel:light-dark(#f4f4f6,#151a2c);--acc:light-dark(#5b3fd0,#b3a3ff);--accs:light-dark(#ece8fb,#26214a);--ret:light-dark(#c62828,#ff7b72);--sel:light-dark(#fff6c8,#2e2a12)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+.g{font-family:"Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",sans-serif;font-variant-emoji:text;font-weight:400}
+.cond{font-family:"Fira Sans Extra Condensed","Fira Sans",sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(2.5vw,16px)}
+header{padding:22px 0 14px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;justify-content:space-between}
+h1{font:700 clamp(36px,6vw,56px)/1.02 "Fira Sans Extra Condensed",sans-serif;letter-spacing:-.01em;margin:0;display:flex;gap:.3em;align-items:baseline;flex-wrap:wrap}
+h1 small{font-weight:400;color:var(--mute);font-size:.62em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:500 15px "Fira Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+select{font-size:16px;padding-right:8px}
+button:hover{background:var(--panel)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,.cell:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 14px}
+.chips button{min-height:36px;font-size:14px;border-radius:18px;border-width:1px}
+.chips label{font-size:14px;color:var(--mute);align-self:center;margin-right:4px}
+/* month grid */
+.dow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dow .sh{display:none}
+.dow div{font:500 15px "Fira Sans Extra Condensed",sans-serif;text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.04em}
+.grid{border-top:1.5px solid var(--rule);border-left:1.5px solid var(--rule)}
+.cell{border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);min-height:170px;padding:6px 7px 6px;position:relative;cursor:pointer;display:flex;flex-direction:column;font-size:13px;line-height:1.35;background:var(--bg)}
+.cell.out{background:var(--panel);cursor:default}
+.cell.sel{background:var(--sel)}
+.cell.today .num{color:var(--acc)}
+.cell .num{position:absolute;top:2px;right:7px;font:500 40px/1 "Fira Sans Extra Condensed",sans-serif}
+.cell .ms{display:flex;gap:10px;align-items:baseline;padding-right:40px}
+.cell .q{font-size:12px;color:var(--mute)}
+.cell .top{padding-right:54px;margin-top:2px}
+.ln{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.ln .t{font-variant-numeric:tabular-nums;color:var(--ink)}
+.txt{font-size:13px;font-weight:600;margin:4px 0 2px;white-space:normal;line-height:1.25}
+.ecl{color:var(--acc)}
+.asp{margin-top:auto;padding-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+.ph{position:absolute;right:7px;top:46px;width:34px;height:34px}
+.note-dot{position:absolute;left:6px;bottom:4px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.r{color:var(--ret)}
+.mo{color:var(--acc)}
+/* day panel */
+.day{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:28px 0 8px}
+.day h2{font:700 34px/1.05 "Fira Sans Extra Condensed",sans-serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.moonrow{display:flex;gap:16px;align-items:center;background:var(--accs);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.moonrow svg{width:64px;height:64px;flex:none}
+.moonrow b{font-size:18px}
+.evl{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.evl li{display:grid;grid-template-columns:3.4em 5.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.evl .t{font-variant-numeric:tabular-nums;font-weight:600}
+.evl .gg{font-size:17px;white-space:nowrap}
+.evl .d{color:var(--ink)}
+.evl .d small{color:var(--mute);display:block;font-size:13px}
+.empty{color:var(--mute);padding:10px 0}
+.wheelbox{background:var(--panel);border-radius:12px;padding:14px}
+.wheelbox h3,.side h3{font:600 20px "Fira Sans Extra Condensed",sans-serif;margin:0 0 8px}
+#wheel{width:100%;max-width:440px;display:block;margin:0 auto;aspect-ratio:1}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:5px 6px;border-bottom:1px solid var(--hair);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.sun{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 0;font-size:15px}
+.sun span{white-space:nowrap}
+textarea{width:100%;min-height:96px;font:16px/1.45 "Fira Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:8px;padding:10px}
+.notes{margin-top:18px}
+.notes .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.notes .row span{font-size:13px;color:var(--mute)}
+/* legend strip */
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--rule);margin:26px 0 30px}
+.foot>div{padding:14px 16px;border-right:1.5px solid var(--rule)}
+.foot>div:last-child{border-right:0}
+.foot h4{font:600 18px "Fira Sans Extra Condensed",sans-serif;margin:0 0 6px;text-align:center}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:14px}
+.lg span .g{display:inline-block;width:1.4em}
+.sign p{margin:0;text-align:center;font-size:14px}
+.sign .big{font-size:44px;line-height:1.1}
+/* year view */
+.year{display:none}
+body.yv .year{display:block}
+body.yv .month{display:none}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:6px 0 10px}
+.mini{display:flex;flex-direction:column;justify-content:flex-start;border:1.5px solid var(--rule);padding:10px;cursor:pointer;background:var(--bg);text-align:left;border-radius:0;min-height:0;font-weight:400}
+.mini h4{margin:0 0 6px;font:600 19px "Fira Sans Extra Condensed",sans-serif}
+.mini .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:13px;text-align:center;gap:2px 0}
+.mini .mg span{padding:2px 0;border-radius:50%;font-variant-numeric:tabular-nums}
+.mini .nm{background:var(--ink);color:var(--bg)}
+.mini .fm{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.mini .ex{background:var(--acc);color:#fff}
+.mini .td{color:var(--acc);font-weight:700}
+.ylg{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:10px}
+.ylg i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:5px}
+.retro{margin:26px 0}
+.rrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;height:30px}
+.rtrack{position:relative;height:16px;background:var(--panel);border-radius:3px}
+.rbar{position:absolute;top:0;bottom:0;background:var(--ret);border-radius:3px;opacity:.85}
+.rmon{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute)}
+.rmon div:last-child{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:30px}
+.lists h3{font:600 22px "Fira Sans Extra Condensed",sans-serif;margin:0 0 6px}
+#load{padding:60px 0;color:var(--mute)}
+@media screen and (max-width:1000px){
+ .cell{min-height:74px;padding:4px}
+ .dow .fl{display:none}
+ .dow .sh{display:inline}
+ .cell .top,.cell .asp,.cell .txt{display:none}
+ .cell .num{font-size:24px;right:5px}
+ .cell .ms{padding-right:0;flex-direction:column;gap:0;margin-top:26px}
+ .cell .q{display:none}
+ .ph{width:18px;height:18px;top:auto;bottom:5px;right:5px}
+ .day{grid-template-columns:minmax(0,1fr)}
+ .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .foot>div:nth-child(2){border-right:0}
+ .foot>div:nth-child(-n+2){border-bottom:1.5px solid var(--rule)}
+ .mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media screen and (max-width:600px){
+ .cell{min-height:58px}
+ .cell .ms{font-size:12px;margin-top:22px}
+ .cell .num{font-size:20px}
+ .dow .sh{display:none}
+.dow div{font-size:12px}
+ .foot{grid-template-columns:minmax(0,1fr)}
+ .foot>div{border-right:0;border-bottom:1.5px solid var(--rule)}
+ .mgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .lists{grid-template-columns:minmax(0,1fr)}
+ .evl li{grid-template-columns:3.2em 4.6em minmax(0,1fr);gap:6px}
+ table{font-size:13px}th,td{padding:5px 3px}
+}
+.good{border:1.5px solid var(--rule);border-top:0;padding:14px 16px 16px}
+.good h3{font:700 22px "Fira Sans Extra Condensed",sans-serif;margin:0;text-align:center}
+.good .src{margin:0 0 10px;text-align:center;font-size:13px;color:var(--mute)}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 22px}
+.gl div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--hair);font-size:14px;align-items:baseline}
+.gl b{font-weight:500}
+.gl span{font-variant-numeric:tabular-nums}
+.gl .hit{background:var(--sel);border-radius:3px;padding:0 2px}
+.gday{margin:0 0 14px}
+.gday b{display:block;margin-bottom:6px}
+.gday span{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--hair);font-size:14px}
+@media screen and (max-width:1000px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:600px){.gl{grid-template-columns:minmax(0,1fr)}.gl div{grid-template-columns:9.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.cell{transition:background .15s}}

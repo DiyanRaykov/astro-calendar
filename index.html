@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Астрологичен календар</title>
+<meta name="claude:search" content="Интерактивен астрологичен календар за 2021–2037 на български: месечна мрежа като печатен планер с фаза и знак на Луната, Луна без курс, ингресии, ретроградни планети и аспекти с точни часове, плюс подходящи дни за подстригване, градина, договори и грижа за тялото. Дневен панел с натална карта-колело, изгрев и залез и лични бележки, плюс годишен преглед на ретроградите, лунациите и затъмненията. Astrology planner, lunar calendar, ephemeris.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1><span id="ttl">Астрологичен календар</span> <small id="yr"></small></h1>
+ <div class="ctl">
+  <button id="prev" aria-label="Предишен">‹</button>
+  <button id="today">Днес</button>
+  <button id="next" aria-label="Следващ">›</button>
+  <button id="vm" aria-pressed="true">Месец</button>
+  <button id="vy" aria-pressed="false">Година</button>
+  <button id="pr" title="Печат на цялата година (A4)">Печат</button>
+  <select id="ysel" aria-label="Година"></select>
+  <select id="place" aria-label="Място и часова зона"></select>
+ </div>
+</header>
+<div class="chips month" id="chips"><label>Покажи:</label></div>
+<div id="load">Зареждане на ефемеридите…</div>
+<section class="month" id="month" hidden>
+ <div class="dow"><div><span class="fl">Понеделник</span><span class="sh">Пн</span></div><div><span class="fl">Вторник</span><span class="sh">Вт</span></div><div><span class="fl">Сряда</span><span class="sh">Ср</span></div><div><span class="fl">Четвъртък</span><span class="sh">Чт</span></div><div><span class="fl">Петък</span><span class="sh">Пт</span></div><div><span class="fl">Събота</span><span class="sh">Сб</span></div><div><span class="fl">Неделя</span><span class="sh">Нд</span></div></div>
+ <div class="grid" id="grid"></div>
+ <div class="good"><h3>Подходящи дни и грижа за:</h3><div class="gl" id="gL"></div></div>
+ <div class="day" id="day">
+  <div>
+   <h2 id="dT"></h2><p class="sub" id="dS"></p>
+   <div class="moonrow" id="dM"></div>
+   <div class="gday" id="gD"></div>
+   <ul class="evl" id="dE"></ul>
+   <div class="notes">
+    <div class="row"><b>Бележки за деня</b><span>Пазят се само в този браузър</span></div>
+    <textarea id="note" placeholder="Напр. важна среща, П°, З↓…"></textarea>
+    <div class="row" style="margin-top:6px"><span id="nst"></span><button id="ncopy" style="min-height:36px">Копирай всички бележки</button></div>
+   </div>
+  </div>
+  <div class="side">
+   <div class="wheelbox">
+    <h3 id="wT">Небето в 12:00</h3>
+    <svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="Положение на планетите в зодиака"></svg>
+    <div class="scroll"><table id="pT"></table></div>
+    <div class="sun" id="sun"></div>
+   </div>
+  </div>
+ </div>
+ <div class="foot">
+  <div><h4>Аспекти</h4><div class="lg" id="lgA" style="grid-template-columns:minmax(0,1fr)"></div></div>
+  <div class="sign" id="sign"></div>
+  <div><h4>Знаци</h4><div class="lg" id="lgS"></div></div>
+  <div><h4>Планети</h4><div class="lg" id="lgP"></div></div>
+ </div>
+</section>
+<section class="year" id="year">
+ <div class="ylg"><span><i style="background:var(--ink)"></i>Новолуние</span><span><i style="box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Пълнолуние</span><span><i style="background:var(--acc)"></i>Затъмнение</span></div>
+ <div class="mgrid" id="mg"></div>
+ <div class="retro"><h3 class="cond" style="font-size:24px;margin:0 0 8px">Ретроградни периоди</h3><div id="rt"></div></div>
+ <div class="lists"><div><h3>Новолуния и пълнолуния</h3><div class="scroll"><table id="lun"></table></div></div><div><h3>Затъмнения, слънцестоения и ретроградни станции</h3><div class="scroll"><table id="key"></table></div></div></div>
+</section>
+<p style="color:var(--mute);font-size:13px;margin:0 0 28px">Тропически зодиак, геоцентрични видими положения (ефемериди VSOP87/ELP), аспекти с точност до минута. Луна без курс: от последния главен аспект на Луната до влизането ѝ в следващия знак.</p>
+</div>
+<div id="printRoot"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
